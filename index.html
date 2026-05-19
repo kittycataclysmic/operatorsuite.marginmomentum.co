@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operator Reference Suite — Margin & Momentum™</title>
+  <meta name="description" content="Nine paid PDF workbooks. Each one targeting a specific structural problem in a VA practice. Diagnostic. Operational. Built on Lean Six Sigma methodology.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── TOKENS ─── */
+    :root {
+      --ink:        #0F0D0B;
+      --ink-2:      #1A1714;
+      --ink-3:      #211E1A;
+      --text:       #E8E4DF;
+      --text-dim:   #B0AAA2;
+      --muted:      #6B6560;
+      --border:     rgba(232, 228, 223, 0.08);
+      --border-md:  rgba(232, 228, 223, 0.14);
+      --grid-line:  rgba(232, 228, 223, 0.03);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+    body {
+      background-color: var(--ink);
+      color: var(--text);
+      font-family: 'Libre Baskerville', serif;
+      font-size: 16px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ─── TYPOGRAPHY ─── */
+    .display {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.01em;
+      line-height: 0.92;
+      color: var(--text);
+    }
+
+    .label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .label::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1px;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(15, 13, 11, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-brand {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-product {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-hub {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-hub:hover { color: var(--text); }
+    .nav-hub .arrow { font-size: 12px; transition: transform 0.2s ease; }
+    .nav-hub:hover .arrow { transform: translateX(-3px); }
+
+    .nav-access {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border: 1px solid var(--border-md);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-access:hover { border-color: var(--text-dim); }
+    .nav-access .arrow { font-size: 11px; transition: transform 0.2s ease; }
+    .nav-access:hover .arrow { transform: translateX(3px); }
+
+    section { position: relative; z-index: 1; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 80px 80px 72px;
+      border-bottom: 1px solid var(--border-md);
+    }
+
+    .hero-eyebrow { align-self: start; }
+    .hero-content { align-self: end; }
+
+    .hero-headline {
+      font-size: clamp(72px, 10.5vw, 148px);
+      margin-top: 48px;
+      margin-bottom: 56px;
+      max-width: 1100px;
+    }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 80px;
+      border-top: 1px solid var(--border);
+      padding-top: 40px;
+    }
+
+    .hero-copy {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-dim);
+      max-width: 520px;
+    }
+
+    .hero-price-block { text-align: right; flex-shrink: 0; }
+
+    .hero-price-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .hero-price-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ─── TICKER ─── */
+    .ticker-wrap {
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-md);
+      background: var(--ink-2);
+      padding: 14px 0;
+    }
+
+    .ticker-track {
+      display: flex;
+      animation: ticker 32s linear infinite;
+      width: max-content;
+    }
+
+    .ticker-item {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 40px;
+      white-space: nowrap;
+    }
+
+    .ticker-dot { color: var(--border-md); padding-right: 40px; }
+
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── WHAT IS THIS ─── */
+    .intro {
+      padding: 120px 80px;
+      background: var(--ink-2);
+      border-bottom: 1px solid var(--border-md);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-top: 48px;
+    }
+
+    .intro-headline { font-size: clamp(48px, 5.5vw, 72px); }
+
+    .intro-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .intro-right p {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-dim);
+    }
+
+    .intro-callout {
+      margin-top: 16px;
+      padding: 28px 32px;
+      border: 1px solid var(--border-md);
+      background: var(--ink);
+    }
+
+    .intro-callout-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .intro-callout p {
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--text-dim);
+    }
+
+    /* ─── DIMENSIONS ─── */
+    .dimensions {
+      padding: 120px 80px;
+      border-bottom: 1px solid var(--border-md);
+    }
+
+    .dimensions-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+      margin-top: 48px;
+      margin-bottom: 64px;
+    }
+
+    .dimensions-headline { font-size: clamp(48px, 5.5vw, 72px); }
+
+    .dimensions-intro {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-dim);
+    }
+
+    .dim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      background: var(--border);
+      border: 1px solid var(--border-md);
+    }
+
+    .dim-card {
+      background: var(--ink);
+      padding: 40px 36px;
+      border-right: 1px solid var(--border-md);
+      transition: background 0.25s ease;
+    }
+
+    .dim-card:last-child { border-right: none; }
+    .dim-card:hover { background: var(--ink-3); }
+
+    .dim-n {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--text);
+      opacity: 0.08;
+      margin-bottom: 12px;
+    }
+
+    .dim-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .dim-desc {
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* ─── THE 9 DOCUMENTS ─── */
+    .documents {
+      padding: 120px 80px;
+      background: var(--ink-2);
+      border-bottom: 1px solid var(--border-md);
+    }
+
+    .documents-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+      margin-top: 48px;
+      margin-bottom: 64px;
+    }
+
+    .documents-headline { font-size: clamp(48px, 5.5vw, 72px); }
+
+    .documents-intro {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-dim);
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      background: var(--border);
+      border: 1px solid var(--border-md);
+    }
+
+    .doc-card {
+      background: var(--ink-2);
+      padding: 40px 36px;
+      border-right: 1px solid var(--border-md);
+      border-bottom: 1px solid var(--border-md);
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s ease;
+    }
+
+    .doc-card:hover { background: var(--ink-3); }
+
+    /* Remove right border from every 3rd card */
+    .doc-card:nth-child(3n) { border-right: none; }
+
+    /* Remove bottom border from last row */
+    .doc-card:nth-child(7),
+    .doc-card:nth-child(8),
+    .doc-card:nth-child(9) { border-bottom: none; }
+
+    .doc-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px;
+      line-height: 1;
+      color: var(--text);
+      opacity: 0.07;
+      margin-bottom: 4px;
+    }
+
+    .doc-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .doc-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .doc-desc {
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--text-dim);
+      flex: 1;
+      margin-bottom: 24px;
+    }
+
+    .doc-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      margin-top: auto;
+    }
+
+    .doc-price-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .doc-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--text-dim);
+    }
+
+    /* ─── SAVINGS BANNER ─── */
+    .savings-banner {
+      margin-top: 40px;
+      padding: 32px 40px;
+      border: 1px solid var(--border-md);
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .savings-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .savings-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .savings-text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-dim);
+    }
+
+    .savings-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 48px;
+      line-height: 1;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .savings-amount-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    /* ─── PRICING ─── */
+    .pricing {
+      padding: 120px 80px;
+      border-bottom: 1px solid var(--border-md);
+    }
+
+    .pricing-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+      margin-top: 48px;
+      margin-bottom: 64px;
+    }
+
+    .pricing-headline { font-size: clamp(48px, 5.5vw, 72px); }
+
+    .pricing-note {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-dim);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--border);
+      border: 1px solid var(--border-md);
+    }
+
+    .pricing-card {
+      background: var(--ink);
+      padding: 56px 52px;
+      border-right: 1px solid var(--border-md);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pricing-card:last-child { border-right: none; }
+    .pricing-card.community { background: var(--ink-2); }
+
+    .pricing-tier {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    .pricing-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 88px;
+      line-height: 1;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .pricing-currency {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .pricing-saving {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+      margin-bottom: 36px;
+    }
+
+    .pricing-includes {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--text-dim);
+      margin-bottom: 40px;
+      flex: 1;
+    }
+
+    .pricing-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border-md);
+      margin-bottom: 32px;
+    }
+
+    .pricing-cta-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .pricing-email {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .pricing-portal {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .portal-link {
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .portal-link:hover { color: var(--text); }
+
+    /* ─── CLOSING ─── */
+    .closing {
+      padding: 120px 80px;
+      background: var(--ink-2);
+      border-bottom: 1px solid var(--border-md);
+    }
+
+    .closing-inner { max-width: 720px; }
+
+    .closing-headline {
+      font-size: clamp(48px, 5.5vw, 72px);
+      margin-top: 48px;
+      margin-bottom: 36px;
+    }
+
+    .closing-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .closing-copy p {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-dim);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 40px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--ink);
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-brand {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .footer-url {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.16em;
+      color: var(--border-md);
+      text-transform: lowercase;
+    }
+
+    .footer-tagline {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-right { gap: 16px; }
+      .nav-access { display: none; }
+
+      .hero { padding: 60px 24px 56px; min-height: 100svh; }
+      .hero-headline { font-size: clamp(56px, 14vw, 96px); }
+      .hero-bottom { grid-template-columns: 1fr; gap: 32px; }
+      .hero-price-block { text-align: left; }
+
+      .intro { padding: 80px 24px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      .dimensions { padding: 80px 24px; }
+      .dimensions-header { grid-template-columns: 1fr; gap: 32px; }
+      .dim-grid { grid-template-columns: 1fr; }
+      .dim-card { border-right: none; border-bottom: 1px solid var(--border-md); }
+      .dim-card:last-child { border-bottom: none; }
+
+      .documents { padding: 80px 24px; }
+      .documents-header { grid-template-columns: 1fr; gap: 32px; }
+      .doc-grid { grid-template-columns: 1fr; }
+      .doc-card { border-right: none; border-bottom: 1px solid var(--border-md); }
+      .doc-card:nth-child(7),
+      .doc-card:nth-child(8) { border-bottom: 1px solid var(--border-md); }
+      .doc-card:last-child { border-bottom: none; }
+      .savings-banner { flex-direction: column; align-items: flex-start; gap: 24px; }
+
+      .pricing { padding: 80px 24px; }
+      .pricing-header { grid-template-columns: 1fr; gap: 32px; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card { border-right: none; border-bottom: 1px solid var(--border-md); }
+      .pricing-card:last-child { border-bottom: none; }
+
+      .closing { padding: 80px 24px; }
+      footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav>
+    <div class="nav-left">
+      <span class="nav-brand">Margin &amp; Momentum™</span>
+      <span class="nav-product">Operator Reference Suite</span>
+    </div>
+    <div class="nav-right">
+      <a href="https://marginmomentum.co" class="nav-hub">
+        <span class="arrow">←</span>
+        <span>Main Hub</span>
+      </a>
+      <a href="https://ors.marginmomentum.co" class="nav-access">
+        <span>Access the Suite</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="hero-eyebrow">
+      <div class="label">Operator Reference Suite</div>
+    </div>
+    <div class="hero-content">
+      <h1 class="display hero-headline">
+        Nine<br>Structural<br>Problems.<br>Nine<br>Operational<br>Fixes.
+      </h1>
+      <div class="hero-bottom">
+        <p class="hero-copy">
+          Most VA practices do not fail because of skill. They fail because of structure — rates built on fear, income dependent on a single client, proposals that do not convert, scopes that absorb work never agreed to. The Operator Reference Suite is a collection of nine paid PDF workbooks, each one targeting a specific structural problem and the operational sequence to fix it.
+        </p>
+        <div class="hero-price-block">
+          <div class="hero-price-label">Bundle — PHP</div>
+          <div class="hero-price">7,999</div>
+          <div class="hero-price-sub">Nine documents. One complete suite.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TICKER ─── -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Nine PDF Workbooks</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">Lean Six Sigma Methodology</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">LSS + AI Integrated</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">Rate Architecture</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">Scope Integrity</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">Discovery Call Framework</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">Retainer Architecture</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">Systems Over Hustle</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <!-- duplicate -->
+      <span class="ticker-item">Nine PDF Workbooks</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">Lean Six Sigma Methodology</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">LSS + AI Integrated</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">Rate Architecture</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">Scope Integrity</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">Discovery Call Framework</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">Retainer Architecture</span>
+      <span class="ticker-item ticker-dot">·</span>
+      <span class="ticker-item">Systems Over Hustle</span>
+      <span class="ticker-item ticker-dot">·</span>
+    </div>
+  </div>
+
+  <!-- ─── WHAT IS THIS ─── -->
+  <section class="intro">
+    <div class="label reveal">What This Is</div>
+    <div class="intro-grid">
+      <h2 class="display intro-headline reveal">
+        A Diagnostic<br>And Repair<br>Protocol For<br>Your VA<br>Practice.
+      </h2>
+      <div class="intro-right reveal">
+        <p>The Operator Reference Suite is not a course. It does not teach you to believe in yourself or work harder. It identifies the specific structural defects in your VA practice — the ones producing low rates, income instability, scope disasters, and proposals that do not convert — and gives you the operational sequence to fix each one.</p>
+        <p>Each workbook is built on Lean Six Sigma methodology. Each one integrates an AI layer — a prompt engineered to convert your completed worksheet into a usable output in under five minutes. Each one maps directly to a dimension in the VA Business Health Scorecard, so your score tells you exactly which document to open next.</p>
+        <p>The suite entry point is PDF 01 — the VA Business Health Scorecard. Complete it first. Your lowest-scoring dimension determines your sequence from there.</p>
+        <div class="intro-callout">
+          <div class="intro-callout-label">Connection to the Portal</div>
+          <p>The VA Launch System portal trains you to launch. The Operator Reference Suite trains you to operate and grow once you are launched. They run on the same methodology and are designed to be used together. Neither is a prerequisite for the other — your current situation determines which one you start with.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SIX DIMENSIONS ─── -->
+  <section class="dimensions">
+    <div class="label reveal">The Diagnostic Framework</div>
+    <div class="dimensions-header">
+      <h2 class="display dimensions-headline reveal">
+        Six Dimensions.<br>Your Score<br>Tells You<br>What To Fix.
+      </h2>
+      <p class="dimensions-intro reveal">
+        The VA Business Health Scorecard measures your practice across six dimensions. Each one maps directly to a document in the suite. Your lowest-scoring dimension is your entry point. The scorecard does not tell you to work harder — it tells you exactly where the defect is and which PDF addresses it.
+      </p>
+    </div>
+    <div class="dim-grid reveal">
+      <div class="dim-card">
+        <div class="dim-n">01</div>
+        <div class="dim-title">Rate Health</div>
+        <p class="dim-desc">Pricing without a data baseline is a defect. This dimension measures whether your rate is a decision or a guess. Suite reference: PDF 02, PDF 08.</p>
+      </div>
+      <div class="dim-card">
+        <div class="dim-n">02</div>
+        <div class="dim-title">Client Dependency</div>
+        <p class="dim-desc">A single client representing more than 50% of income is a structural single point of failure. Suite reference: PDF 07, PDF 09.</p>
+      </div>
+      <div class="dim-card">
+        <div class="dim-n">03</div>
+        <div class="dim-title">Scope Integrity</div>
+        <p class="dim-desc">Scope creep is uncompensated waste. This dimension measures how well your boundaries protect your time and your rate. Suite reference: PDF 07, PDF 06.</p>
+      </div>
+      <div class="dim-card">
+        <div class="dim-n">04</div>
+        <div class="dim-title">Positioning Clarity</div>
+        <p class="dim-desc">A generalist position generates generalist rates. Specialization is the single highest-leverage variable in VA pricing. Suite reference: PDF 04, PDF 05.</p>
+      </div>
+      <div class="dim-card">
+        <div class="dim-n">05</div>
+        <div class="dim-title">Proposal Conversion</div>
+        <p class="dim-desc">A proposal that does not convert is a defective output. Yield failures are caused by process defects, not bad luck. Suite reference: PDF 05, PDF 03.</p>
+      </div>
+      <div class="dim-card">
+        <div class="dim-n">06</div>
+        <div class="dim-title">Income Stability</div>
+        <p class="dim-desc">Income variance is a process defect. Stability is an architectural decision, not a reward for hard work. Suite reference: PDF 09, PDF 08.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── THE 9 DOCUMENTS ─── -->
+  <section class="documents">
+    <div class="label reveal">The Suite</div>
+    <div class="documents-header">
+      <h2 class="display documents-headline reveal">
+        Nine<br>Documents.<br>One Per<br>Problem.
+      </h2>
+      <p class="documents-intro reveal">
+        Each workbook targets one structural problem. Each includes a diagnostic framework, a working worksheet or field reference, an AI layer prompt, and a direct connection to the scorecard. They are designed to be used in the sequence your score determines — not read once and archived.
+      </p>
+    </div>
+    <div class="doc-grid reveal">
+
+      <div class="doc-card">
+        <div class="doc-num">01</div>
+        <div class="doc-title">VA Business Health Scorecard</div>
+        <div class="doc-tag">Suite Entry Point · 6 Diagnostic Dimensions</div>
+        <p class="doc-desc">Measures your business health across six dimensions. Scores each one from 1 to 5. The total tells you exactly where you are, what is broken first, and which PDF to open next. This is the document you complete before any other.</p>
+        <div class="doc-price-row">
+          <span class="doc-price-label">Individual — PHP</span>
+          <span class="doc-price">599</span>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-num">02</div>
+        <div class="doc-title">Rate Architecture Worksheet</div>
+        <div class="doc-tag">3 Working Worksheets · Position Score Tool</div>
+        <p class="doc-desc">Your rate is not a guess. It is a calculation. Three worksheets: Skills-to-Outcomes Map, Cost-to-Serve Calculator, and Position Score. Produces a data-backed rate and a sentence you can state without apology in any discovery call.</p>
+        <div class="doc-price-row">
+          <span class="doc-price-label">Individual — PHP</span>
+          <span class="doc-price">1,799</span>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-num">03</div>
+        <div class="doc-title">The Discovery Call Decoder</div>
+        <div class="doc-tag">Call Structure Framework · 4 Pressure-Point Scripts</div>
+        <p class="doc-desc">The discovery call is not an interview. It is a diagnostic. This document maps the four-stage call structure, the five questions every call must answer, and the four pressure points where most VAs lose ground — with response templates for each.</p>
+        <div class="doc-price-row">
+          <span class="doc-price-label">Individual — PHP</span>
+          <span class="doc-price">1,499</span>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-num">04</div>
+        <div class="doc-title">Zero-Client Portfolio Blueprint</div>
+        <div class="doc-tag">Niche-By-Niche Standards · Sample-Building System · Drive Folder Template</div>
+        <p class="doc-desc">The zero-client portfolio problem is not a proof problem. It is a structure problem. This document maps the three-layer proof stack, niche-by-niche minimum viable portfolio standards across nine skill categories, the simulated brief method, and the exact Google Drive folder structure and file naming convention a client opens without friction.</p>
+        <div class="doc-price-row">
+          <span class="doc-price-label">Individual — PHP</span>
+          <span class="doc-price">1,299</span>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-num">05</div>
+        <div class="doc-title">The Proposal Autopsy</div>
+        <div class="doc-tag">Hook–Proof–Method Framework · 6 Failure Modes · 10-Point Checklist</div>
+        <p class="doc-desc">Your proposal is not being ignored. It is failing for a specific reason. This document identifies the five structural defects most VA proposals share, rebuilds the process using the Hook–Proof–Method framework, maps six named failure modes with fixes, and gives you a 10-point pre-send checklist to run before every proposal leaves your outbox.</p>
+        <div class="doc-price-row">
+          <span class="doc-price-label">Individual — PHP</span>
+          <span class="doc-price">1,499</span>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-num">06</div>
+        <div class="doc-title">The Client Red Flag Codex</div>
+        <div class="doc-tag">4 Red Flag Categories · 19 Named Flags · Decision Protocol Per Flag</div>
+        <p class="doc-desc">A bad client is not bad luck. It is a missed diagnostic. This document maps 19 named red flags across four categories — Communication, Payment, Scope, and Relationship — each with a specific decision protocol: Decline, Proceed with Conditions, or Request Clarification. Use it before every discovery call and before signing any engagement.</p>
+        <div class="doc-price-row">
+          <span class="doc-price-label">Individual — PHP</span>
+          <span class="doc-price">999</span>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-num">07</div>
+        <div class="doc-title">The First 90 Days Operator Field Manual</div>
+        <div class="doc-tag">3-Phase Structure · Onboarding Checklist · Retention Scorecard</div>
+        <p class="doc-desc">The first 90 days determine whether a client stays for 9 months. Three phases: Setup (Days 1–7) — scope, communication norms, and delivery standard before work begins. Proof (Days 8–30) — weekly check-in format, first mistake response sequence, Day 14 feedback request. Lock-In (Days 31–90) — five drift signals, unsolicited value demonstration, and the 90-day review conversation. Includes a 6-indicator retention scorecard scored at Day 30 and Day 60.</p>
+        <div class="doc-price-row">
+          <span class="doc-price-label">Individual — PHP</span>
+          <span class="doc-price">1,799</span>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-num">08</div>
+        <div class="doc-title">The Rate Raise Protocol</div>
+        <div class="doc-tag">Readiness Diagnostic · 4 Raise Scripts · Pushback Responses</div>
+        <p class="doc-desc">Your rate has not moved. That is a decision you are making. A 5-indicator readiness diagnostic tells you when the raise is overdue. A rate calculation worksheet builds the number from data, not comfort. Four scripts cover four situations: long-term client, post-strong-delivery, new client inquiry, and scope creep correction. Four pushback responses hold the position without being combative.</p>
+        <div class="doc-price-row">
+          <span class="doc-price-label">Individual — PHP</span>
+          <span class="doc-price">1,799</span>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-num">09</div>
+        <div class="doc-title">The Retainer Architecture Guide</div>
+        <div class="doc-tag">Income Architecture · Variance Reduction · Retainer Conversion System</div>
+        <p class="doc-desc">Project income is volatile. Retainer income is a decision. This document maps the structural shift from project-based to retainer-based income — why high income variance is a process defect, the five dimensions where retainer income outperforms project income, and the architectural sequence for converting your highest-value client engagements to a guaranteed monthly retainer.</p>
+        <div class="doc-price-row">
+          <span class="doc-price-label">Individual — PHP</span>
+          <span class="doc-price">1,999</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Savings banner -->
+    <div class="savings-banner reveal">
+      <div class="savings-left">
+        <div class="savings-label">Suite Pricing</div>
+        <p class="savings-text">The complete suite is available as a bundle. Individual total across all nine documents is PHP 13,191. The bundle saves you PHP 5,192 at the public rate — and PHP 9,192 at the community rate.</p>
+      </div>
+      <div>
+        <div class="savings-amount">5,192</div>
+        <div class="savings-amount-label">PHP saved — public rate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PRICING ─── -->
+  <section class="pricing" id="access">
+    <div class="label reveal">Access</div>
+    <div class="pricing-header">
+      <h2 class="display pricing-headline reveal">
+        Two Entry<br>Points.<br>Nine<br>Documents.
+      </h2>
+      <p class="pricing-note reveal">
+        Both tiers include the complete suite — all nine PDF workbooks. To purchase or to inquire about the community rate, send an email to hello@marginmomentum.co. We will respond with access details and payment instructions.
+      </p>
+    </div>
+    <div class="pricing-grid reveal">
+      <div class="pricing-card">
+        <div class="pricing-tier">Public Access — Full Suite</div>
+        <div class="pricing-amount">7,999</div>
+        <div class="pricing-currency">PHP</div>
+        <div class="pricing-saving">Saves PHP 5,192 vs individual total of PHP 13,191</div>
+        <div class="pricing-includes">
+          All nine PDF workbooks — VA Business Health Scorecard through The Retainer Architecture Guide. Every diagnostic framework, every working worksheet, every AI layer prompt. The complete operational reference for a Filipino VA practice.
+        </div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-cta-label">To purchase, send an inquiry to</div>
+        <div class="pricing-email">hello@marginmomentum.co</div>
+        <div class="pricing-portal">Already purchased? <a href="https://ors.marginmomentum.co" class="portal-link">Access your content →</a></div>
+      </div>
+      <div class="pricing-card community">
+        <div class="pricing-tier">Margin &amp; Momentum Community Member</div>
+        <div class="pricing-amount">3,999</div>
+        <div class="pricing-currency">PHP</div>
+        <div class="pricing-saving">Saves PHP 9,192 vs individual total of PHP 13,191</div>
+        <div class="pricing-includes">
+          The same complete suite at the community rate. Available to active Margin &amp; Momentum community members. In your email, specify that you are an active community member so we can apply the correct rate.
+        </div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-cta-label">To claim your community rate, send an inquiry to</div>
+        <div class="pricing-email">hello@marginmomentum.co</div>
+        <div class="pricing-portal">Already purchased? <a href="https://ors.marginmomentum.co" class="portal-link">Access your content →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CLOSING ─── -->
+  <section class="closing">
+    <div class="label reveal">Before You Go</div>
+    <div class="closing-inner">
+      <h2 class="display closing-headline reveal">
+        A Low Score<br>Is Not A<br>Judgment.<br>It Is A<br>Diagnosis.
+      </h2>
+      <div class="closing-copy reveal">
+        <p>A diagnosis is the most useful document a business can have — because you cannot treat what you have not named. The VA Business Health Scorecard does not reward your potential or your intentions. It measures your current operational state against a Systems Operator standard and tells you exactly what to fix first.</p>
+        <p>The rest of the suite is the treatment protocol. Each document maps directly to a dimension in the scorecard. Your score tells you the sequence. The sequence tells you what to open next. From this point, the only variable is whether you run it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-left">
+      <div class="footer-brand">Margin &amp; Momentum™ — Operator Reference Suite</div>
+      <div class="footer-url">operatorsuite.marginmomentum.co</div>
+    </div>
+    <div class="footer-tagline">Systems Over Hustle.</div>
+  </footer>
+
+  <!-- ─── SCROLL REVEAL ─── -->
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
